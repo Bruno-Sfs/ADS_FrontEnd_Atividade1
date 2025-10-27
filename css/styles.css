@@ -1,0 +1,403 @@
+/* ==========================================================================
+   1. Design System (Variáveis, Cores, Tipografia, Espaçamento)
+   ========================================================================== */
+
+/* Define variáveis CSS customizadas para cores, fontes e espaçamentos */
+:root {
+    /* Paleta de Cores (Exemplo - Adapte conforme seu gosto) */
+    --cor-primaria: #007bff;      /* Azul vibrante */
+    --cor-secundaria: #6c757d;    /* Cinza neutro */
+    --cor-sucesso: #28a745;     /* Verde */
+    --cor-perigo: #dc3545;      /* Vermelho */
+    --cor-aviso: #ffc107;       /* Amarelo */
+    --cor-info: #17a2b8;        /* Azul claro */
+    --cor-texto-principal: #212529; /* Preto suave */
+    --cor-texto-secundario: #6c757d; /* Cinza */
+    --cor-fundo: #f8f9fa;        /* Cinza muito claro */
+    --cor-branco: #ffffff;
+
+    /* Tipografia Hierárquica */
+    --fonte-principal: 'Arial', sans-serif; /* Exemplo, pode usar outra */
+    --tamanho-base: 16px; /* Tamanho base (1rem) */
+    --tamanho-h1: 2.5rem;   /* ~40px */
+    --tamanho-h2: 2rem;     /* ~32px */
+    --tamanho-h3: 1.75rem;  /* ~28px */
+    --tamanho-h4: 1.5rem;   /* ~24px */
+    --tamanho-p: 1rem;      /* ~16px */
+    --tamanho-pequeno: 0.875rem; /* ~14px */
+
+    /* Sistema de Espaçamento Modular (múltiplos de 8px) */
+    --espaco-xs: 8px;   /* Extra Pequeno */
+    --espaco-s: 16px;   /* Pequeno */
+    --espaco-m: 24px;   /* Médio */
+    --espaco-l: 32px;   /* Grande */
+    --espaco-xl: 48px;  /* Extra Grande */
+    --espaco-xxl: 64px; /* Extra Extra Grande */
+}
+
+/* ==========================================================================
+   2. Reset Básico e Estilos Globais
+   ========================================================================== */
+
+* { /* Zera margens e paddings padrão para melhor controle */
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Faz padding e borda não aumentarem o tamanho total */
+}
+
+body {
+    font-family: var(--fonte-principal);
+    font-size: var(--tamanho-base);
+    line-height: 1.6; /* Espaçamento entre linhas */
+    color: var(--cor-texto-principal);
+    background-color: var(--cor-fundo);
+}
+
+img {
+    max-width: 100%; /* Garante que imagens não ultrapassem o container */
+    height: auto;
+    display: block; /* Remove espaço extra abaixo da imagem */
+}
+
+a {
+    color: var(--cor-primaria);
+    text-decoration: none; /* Remove sublinhado padrão */
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+ul {
+    list-style: none; /* Remove marcadores de lista */
+}
+
+/* ==========================================================================
+   3. Leiaute Principal (CSS Grid) e Container
+   ========================================================================== */
+
+.container { /* Container para centralizar o conteúdo */
+    width: 90%;
+    max-width: 1140px; /* Largura máxima */
+    margin: 0 auto; /* Centraliza na página */
+    padding: 0 var(--espaco-s);
+}
+
+body {
+    display: grid;
+    grid-template-areas:
+        "header"
+        "main"
+        "footer";
+    grid-template-rows: auto 1fr auto; /* Header e Footer com altura automática, Main ocupa o resto */
+    min-height: 100vh; /* Garante que o footer fique no final mesmo com pouco conteúdo */
+}
+
+header {
+    grid-area: header;
+    background-color: var(--cor-branco);
+    padding: var(--espaco-s) 0;
+    border-bottom: 1px solid #dee2e6; /* Linha sutil separadora */
+    display: flex; /* Usando Flexbox para alinhar logo e navegação */
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Permite quebrar linha em telas menores */
+    padding-left: 5%; /* Ajuste para alinhar com o container */
+    padding-right: 5%;
+}
+
+header img {
+    max-height: 50px; /* Limita altura do logo */
+    width: auto;
+}
+
+main {
+    grid-area: main;
+    padding: var(--espaco-l) 0;
+    width: 90%; /* Força o main a ter a mesma largura do container */
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+footer {
+    grid-area: footer;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-branco);
+    text-align: center;
+    padding: var(--espaco-m) 0;
+    margin-top: var(--espaco-xl);
+}
+
+/* ==========================================================================
+   4. Navegação Principal (Flexbox, Responsivo com Hamburger)
+   ========================================================================== */
+
+nav ul {
+    display: flex; /* Coloca os itens do menu lado a lado */
+    gap: var(--espaco-m); /* Espaçamento entre os itens */
+}
+
+nav a {
+    color: var(--cor-texto-principal);
+    font-weight: bold;
+    padding: var(--espaco-xs) var(--espaco-s);
+    border-radius: 4px;
+}
+
+nav a:hover, nav a.active { /* Estilo para hover e página ativa (simulado) */
+    background-color: var(--cor-primaria);
+    color: var(--cor-branco);
+    text-decoration: none;
+}
+
+/* --- Menu Hambúrguer (Mobile) --- */
+.menu-toggle { /* Botão hambúrguer (inicialmente escondido) */
+    display: none;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: var(--espaco-xs);
+}
+
+.menu-toggle span { /* As 3 linhas do hambúrguer */
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: var(--cor-texto-principal);
+    margin: 5px 0;
+    transition: all 0.3s ease;
+}
+
+/* --- Breakpoints Responsivos --- */
+
+/* Breakpoint para Tablets (ex: 768px) */
+@media (max-width: 768px) {
+    header {
+        padding-left: var(--espaco-s);
+        padding-right: var(--espaco-s);
+    }
+    
+    .menu-toggle {
+        display: block; /* Mostra o botão hambúrguer */
+    }
+
+    nav ul {
+        display: none; /* Esconde o menu normal */
+        flex-direction: column; /* Organiza itens em coluna */
+        position: absolute; /* Para sobrepor o conteúdo */
+        top: 80px; /* Ajuste conforme altura do header */
+        left: 0;
+        width: 100%;
+        background-color: var(--cor-branco);
+        padding: var(--espaco-s) 0;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        z-index: 1000;
+        gap: var(--espaco-xs);
+    }
+
+    nav ul.active { /* Classe para mostrar o menu mobile (via JS) */
+        display: flex;
+    }
+
+    nav li {
+        text-align: center;
+        width: 100%;
+    }
+    nav a{
+        display: block; /* Ocupa toda a largura */
+        width: 90%;
+        margin: var(--espaco-xs) auto;
+    }
+}
+
+/* Outros breakpoints podem ser adicionados aqui (ex: 992px, 1200px, 576px) */
+
+
+/* ==========================================================================
+   5. Estilização de Componentes
+   ========================================================================== */
+
+/* --- Títulos (Tipografia Hierárquica) --- */
+h1 { font-size: var(--tamanho-h1); margin-bottom: var(--espaco-m); }
+h2 { font-size: var(--tamanho-h2); margin-bottom: var(--espaco-s); margin-top: var(--espaco-l); }
+h3 { font-size: var(--tamanho-h3); margin-bottom: var(--espaco-xs); margin-top: var(--espaco-m); }
+h4 { font-size: var(--tamanho-h4); margin-bottom: var(--espaco-xs); margin-top: var(--espaco-s); }
+p { font-size: var(--tamanho-p); margin-bottom: var(--espaco-s); }
+address p { margin-bottom: var(--espaco-xs); } /* Menos espaço em endereços */
+
+/* --- Seções --- */
+section, article {
+    margin-bottom: var(--espaco-xl);
+    padding: var(--espaco-m);
+    background-color: var(--cor-branco);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* --- Cards (Página de Projetos) --- */
+.cards-container {
+    display: grid; /* Usando grid para layout de cards */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsivo */
+    gap: var(--espaco-m);
+}
+
+article.card { /* Estilo específico para cards */
+    border: 1px solid #dee2e6;
+    padding: 0; /* Remove padding padrão para controlar internamente */
+    overflow: hidden; /* Garante que a imagem não vaze */
+}
+
+article.card img {
+    width: 100%;
+    height: 200px; /* Altura fixa para as imagens dos cards */
+    object-fit: cover; /* Garante que a imagem cubra a área sem distorcer */
+}
+
+.card-content {
+    padding: var(--espaco-m);
+}
+
+/* --- Botões --- */
+button, input[type="submit"], input[type="reset"] {
+    display: inline-block;
+    background-color: var(--cor-primaria);
+    color: var(--cor-branco);
+    border: none;
+    padding: var(--espaco-xs) var(--espaco-m);
+    font-size: var(--tamanho-p);
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    margin-right: var(--espaco-xs); /* Espaço entre botões */
+}
+
+button:hover, input[type="submit"]:hover, input[type="reset"]:hover {
+    background-color: #0056b3; /* Cor primária mais escura */
+}
+
+button:focus, input[type="submit"]:focus, input[type="reset"]:focus {
+    outline: 2px solid #0056b3; /* Foco visível */
+    outline-offset: 2px;
+}
+
+button:active, input[type="submit"]:active, input[type="reset"]:active {
+    background-color: #004085; /* Cor primária ainda mais escura */
+}
+
+button[type="reset"] { /* Estilo diferente para o botão Limpar */
+    background-color: var(--cor-secundaria);
+}
+button[type="reset"]:hover {
+    background-color: #5a6268;
+}
+
+/* --- Formulários Estilizados --- */
+form {
+    background-color: var(--cor-branco);
+    padding: var(--espaco-l);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+fieldset {
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    padding: var(--espaco-m);
+    margin-bottom: var(--espaco-m);
+}
+
+legend {
+    font-weight: bold;
+    padding: 0 var(--espaco-xs);
+    margin-left: var(--espaco-s); /* Alinha com o conteúdo */
+}
+
+label {
+    display: block; /* Coloca label acima do input */
+    margin-bottom: var(--espaco-xs);
+    font-weight: bold;
+    color: var(--cor-texto-secundario);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+select {
+    width: 100%; /* Ocupa toda a largura disponível */
+    padding: var(--espaco-xs) var(--espaco-s);
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: var(--tamanho-p);
+    margin-bottom: var(--espaco-s);
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+/* --- Validação Visual Simples (Usando pseudo-classes CSS) --- */
+input:required:invalid { /* Campo obrigatório e inválido */
+    border-color: var(--cor-perigo);
+}
+input:required:valid { /* Campo obrigatório e válido */
+    border-color: var(--cor-sucesso);
+}
+
+/* --- Badges/Tags (Exemplo Simples) --- */
+.badge {
+    display: inline-block;
+    padding: 0.25em 0.6em;
+    font-size: 75%;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: baseline;
+    border-radius: 0.25rem;
+    background-color: var(--cor-info);
+    color: var(--cor-branco);
+    margin-right: var(--espaco-xs);
+}
+
+/* ==========================================================================
+   6. Custom Grid System (12 Colunas - Opcional, mas pedido)
+   ========================================================================== */
+/* Exemplo de implementação simples. Frameworks como Bootstrap fazem isso melhor */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-left: calc(-1 * var(--espaco-s) / 2); /* Ajuste para o padding das colunas */
+    margin-right: calc(-1 * var(--espaco-s) / 2);
+}
+
+/* Gera classes col-1 a col-12 */
+/* Esta parte pode ser gerada com pré-processadores (SASS/LESS) ou JS,
+   mas aqui está um exemplo manual para poucas colunas */
+.col-1, .col-2, .col-3, .col-4, .col-5, .col-6,
+.col-7, .col-8, .col-9, .col-10, .col-11, .col-12 {
+    position: relative;
+    width: 100%;
+    padding-left: calc(var(--espaco-s) / 2);
+    padding-right: calc(var(--espaco-s) / 2);
+    margin-bottom: var(--espaco-s);
+}
+
+/* --- Breakpoint para Desktop (onde as colunas realmente funcionam) --- */
+@media (min-width: 768px) {
+    .col-1 { flex: 0 0 8.33333%; max-width: 8.33333%; }
+    .col-2 { flex: 0 0 16.66667%; max-width: 16.66667%; }
+    .col-3 { flex: 0 0 25%; max-width: 25%; }
+    .col-4 { flex: 0 0 33.33333%; max-width: 33.33333%; }
+    .col-5 { flex: 0 0 41.66667%; max-width: 41.66667%; }
+    .col-6 { flex: 0 0 50%; max-width: 50%; }
+    .col-7 { flex: 0 0 58.33333%; max-width: 58.33333%; }
+    .col-8 { flex: 0 0 66.66667%; max-width: 66.66667%; }
+    .col-9 { flex: 0 0 75%; max-width: 75%; }
+    .col-10 { flex: 0 0 83.33333%; max-width: 83.33333%; }
+    .col-11 { flex: 0 0 91.66667%; max-width: 91.66667%; }
+    .col-12 { flex: 0 0 100%; max-width: 100%; }
+}
